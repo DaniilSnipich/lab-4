@@ -11,10 +11,14 @@ for i in range(N):
     a = random.randint(2, 9)
     b = random.randint(2, 9)
     right_answer = a * b
-
-    start_time = time.time()
-    user_answer = int(input(f"{a} × {b} = "))
-    time_spend = time.time() - start_time
+    while True:
+        try:
+            start_time = time.time()
+            user_answer = int(input(f"{a} × {b} = "))
+            time_spend = time.time() - start_time
+            break
+        except ValueError:
+            print("Пожалуйста, введите целое число!")
 
     total_time += time_spend
 
